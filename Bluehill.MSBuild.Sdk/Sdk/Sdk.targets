@@ -4,6 +4,8 @@
   </PropertyGroup>
   <PropertyGroup Condition="'$(GeneratePackageOnBuild)' != 'true'">
     <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(OutputType)' != '' and '$(OutputType)' != 'Library' and '$(SuppressStyleCopDocumentationRules)' != 'true'">
     <NoWarn>$(NoWarn);SA1600;SA1601;SA1602</NoWarn>
   </PropertyGroup>
   <PropertyGroup Condition="'$(TargetFrameworkIdentifier)' == '.NETFramework' and $([MSBuild]::VersionLessThan($(TargetFrameworkVersion), '4.0'))">

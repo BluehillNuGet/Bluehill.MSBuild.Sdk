@@ -15,7 +15,7 @@
     <BluehillAnalyzersVersion>1.10.0</BluehillAnalyzersVersion>
     <RoslynatorAnalyzersVersion>5.0.1</RoslynatorAnalyzersVersion>
     <SonarAnalyzerVersion>10.37.0.15768</SonarAnalyzerVersion>
-    <StyleCopAnalyzersVersion>1.3.180</StyleCopAnalyzersVersion>
+    <StyleCopAnalyzersVersion>1.4.47-beta</StyleCopAnalyzersVersion>
   </PropertyGroup>
   <PropertyGroup Condition="'$(GITHUB_ACTIONS)' == 'true'">
     <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
