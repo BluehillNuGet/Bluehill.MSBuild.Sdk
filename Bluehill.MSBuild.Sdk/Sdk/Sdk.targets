@@ -4,6 +4,7 @@
   </PropertyGroup>
   <PropertyGroup Condition="'$(GeneratePackageOnBuild)' != 'true'">
     <IsPackable>false</IsPackable>
+    <NoWarn>$(NoWarn);SA1600;SA1601;SA1602</NoWarn>
   </PropertyGroup>
   <PropertyGroup Condition="'$(TargetFrameworkIdentifier)' == '.NETFramework' and $([MSBuild]::VersionLessThan($(TargetFrameworkVersion), '4.0'))">
     <DoNotCopyLocalIfInGac>true</DoNotCopyLocalIfInGac>
@@ -21,7 +22,7 @@
   <ItemGroup Condition="'$(UseWindowsForms)' == 'true' and '$(TargetFramework)' == 'net20'">
     <Reference Include="System.Windows.Forms" />
   </ItemGroup>
-  <ItemGroup Condition="'$(GeneratePackageOnBuild)' == 'true' and ('$(OutputType)' == '' or '$(OutputType)' == 'Library')">
+  <ItemGroup Condition="'$(GeneratePackageOnBuild)' == 'true' and '$(DoNotEmitCLSCompliantAttribute)' != 'true' and ('$(OutputType)' == '' or '$(OutputType)' == 'Library')">
     <AssemblyAttribute Include="System.CLSCompliantAttribute">
       <_Parameter1>true</_Parameter1>
     </AssemblyAttribute>
@@ -29,7 +30,7 @@
   <ItemGroup Condition="'$(ManagePackageVersionsCentrally)' == 'true' and '$(CentralPackageVersionOverrideEnabled)' == 'true'">
     <PackageReference Include="Bluehill.Analyzers" VersionOverride="$(BluehillAnalyzersVersion)" Condition="'$(BluehillAnalyzersVersion)' != ''">
       <PrivateAssets>all</PrivateAssets>
-      <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
+      <IncludeAssets>compile; build; native; contentfiles; analyzers</IncludeAssets>
     </PackageReference>
     <PackageReference Include="Roslynator.Analyzers" VersionOverride="$(RoslynatorAnalyzersVersion)" Condition="'$(RoslynatorAnalyzersVersion)' != ''">
       <PrivateAssets>all</PrivateAssets>
@@ -51,7 +52,7 @@
   <ItemGroup Condition="'$(ManagePackageVersionsCentrally)' != 'true'">
     <PackageReference Include="Bluehill.Analyzers" Version="$(BluehillAnalyzersVersion)" Condition="'$(BluehillAnalyzersVersion)' != ''">
       <PrivateAssets>all</PrivateAssets>
-      <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
+      <IncludeAssets>compile; build; native; contentfiles; analyzers</IncludeAssets>
     </PackageReference>
     <PackageReference Include="Roslynator.Analyzers" Version="$(RoslynatorAnalyzersVersion)" Condition="'$(RoslynatorAnalyzersVersion)' != ''">
       <PrivateAssets>all</PrivateAssets>

@@ -7,15 +7,15 @@
     <ProduceReferenceAssembly>false</ProduceReferenceAssembly>
     <Authors>na1307</Authors>
     <Company>Bluehill</Company>
-    <Copyright>Copyright © Bluehill 2026</Copyright>
+    <Copyright>Copyright © Bluehill 2027</Copyright>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <EnforceCodeStyleInBuild>True</EnforceCodeStyleInBuild>
     <EnableNETAnalyzers>True</EnableNETAnalyzers>
     <AnalysisLevel>latest</AnalysisLevel>
-    <BluehillAnalyzersVersion>1.9.2</BluehillAnalyzersVersion>
-    <RoslynatorAnalyzersVersion>4.15.0</RoslynatorAnalyzersVersion>
-    <SonarAnalyzerVersion>10.25.0.139117</SonarAnalyzerVersion>
-    <StyleCopAnalyzersVersion>1.2.0-beta.556</StyleCopAnalyzersVersion>
+    <BluehillAnalyzersVersion>1.10.0</BluehillAnalyzersVersion>
+    <RoslynatorAnalyzersVersion>5.0.1</RoslynatorAnalyzersVersion>
+    <SonarAnalyzerVersion>10.37.0.15768</SonarAnalyzerVersion>
+    <StyleCopAnalyzersVersion>1.3.180</StyleCopAnalyzersVersion>
   </PropertyGroup>
   <PropertyGroup Condition="'$(GITHUB_ACTIONS)' == 'true'">
     <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
